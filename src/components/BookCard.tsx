@@ -1,10 +1,11 @@
 import type { Book } from "../types/book";
 
 type BookCardProps = {
+    onDelete: (bookId: string) => void;
     book: Book;
 };
 
-function BookCard({ book }: BookCardProps) {
+function BookCard({ book, onDelete }: BookCardProps) {
     return (
         <article>
             {book.coverUrl ? (
@@ -22,6 +23,10 @@ function BookCard({ book }: BookCardProps) {
 
             <p>Status: {book.status}</p>
             {book.rating && <p>Rating: {book.rating} / 5</p>}
+
+            <button type="button" onClick={() => onDelete(book.id)}>
+                Delete
+            </button>
         </article>
     );
 }

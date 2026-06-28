@@ -34,13 +34,16 @@ const sampleBooks: Book[] = [
 
 function App() {
   const [library, setLibrary] = useState<Book[]>(sampleBooks);
+  function handleDeleteBook(bookId: string) {
+    setLibrary(library.filter((book) => book.id !== bookId));
+  }
   return (
     <main>
       <h1>Reading Tracker</h1>
       <p>Search for books and track your reading progress.</p>
       <section>
         {library.map((book) => (
-          <BookCard key={book.id} book={book} />
+          <BookCard key={book.id} book={book} onDelete={handleDeleteBook} />
         ))}
       </section>
     </main>
