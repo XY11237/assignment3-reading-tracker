@@ -1,28 +1,29 @@
 import type { Book } from "../types/book";
 
 type BookCardProps = {
-  book: Book;
+    book: Book;
 };
 
 function BookCard({ book }: BookCardProps) {
-  return (
-    <article>
-      {book.coverUrl ? (
-        <img src={book.coverUrl} alt={`Cover of ${book.title}`} />
-      ) : (
-        <div>No cover available</div>
-      )}
+    return (
+        <article>
+            {book.coverUrl ? (
+                <img src={book.coverUrl} alt={`Cover of ${book.title}`} />
+            ) : (
+                <div>No cover available</div>
+            )}
 
-      <h2>{book.title}</h2>
-      <p>Author: {book.author}</p>
+            <h2>{book.title}</h2>
+            <p>Author: {book.author}</p>
 
-      {book.firstPublishYear && (
-        <p>First published: {book.firstPublishYear}</p>
-      )}
+            {book.firstPublishYear && (
+                <p>First published: {book.firstPublishYear}</p>
+            )}
 
-      <p>Status: {book.status}</p>
-    </article>
-  );
+            <p>Status: {book.status}</p>
+            {book.rating && <p>Rating: {book.rating} / 5</p>}
+        </article>
+    );
 }
 
 export default BookCard;
