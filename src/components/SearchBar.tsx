@@ -18,8 +18,10 @@ function SearchBar({ onSearch }: SearchBarProps) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <label htmlFor="book-search">Search books</label>
+        <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm sm:flex-row sm:items-end">
+            <label htmlFor="book-search" className="font-medium text-slate-700">
+                Search books
+            </label>
 
             <input
                 id="book-search"
@@ -27,9 +29,14 @@ function SearchBar({ onSearch }: SearchBarProps) {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search by title or author"
+                className="rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
             />
 
-            <button type="submit">Search</button>
+            <button type="submit"
+                className="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700"
+            >
+                Search
+            </button>
         </form>
     );
 }

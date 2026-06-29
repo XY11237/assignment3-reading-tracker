@@ -209,16 +209,17 @@ function App() {
   }
   return (
 
-    <main>
-      <h1>Reading Tracker</h1>
-      <p>Search for books and track your reading progress.</p>
-
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-900">
+      <h1 className="text-3xl font-bold">Reading Tracker</h1>
+      <p className="mt-2 text-slate-600">
+        Search for books and track your reading progress.
+      </p>
       <SearchBar onSearch={handleSearch} />
 
       {searchQuery && <p>Last search: {searchQuery}</p>}
 
-      <section>
-        <h2>Search Results</h2>
+      <section className="mt-6">
+        <h2 className="text-xl font-semibold text-slate-900">Search Results</h2>
 
         {isSearching && <p>Searching...</p>}
 
@@ -228,14 +229,16 @@ function App() {
           <p>No books found.</p>
         )}
 
-        {searchResults.map((book) => (
-          <SearchResultCard
-            key={book.id}
-            book={book}
-            onAdd={handleAddBook}
-            isAlreadyAdded={library.some((libraryBook) => libraryBook.id === book.id)}
-          />
-        ))}
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {searchResults.map((book) => (
+            <SearchResultCard
+              key={book.id}
+              book={book}
+              onAdd={handleAddBook}
+              isAlreadyAdded={library.some((libraryBook) => libraryBook.id === book.id)}
+            />
+          ))}
+        </div>
       </section>
 
       <StatsBar books={library} />
@@ -287,7 +290,7 @@ function App() {
         <p>No books match this filter yet.</p>
       )}
 
-      <section>
+      <section className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {sortedBooks.map((book) => (
           <BookCard
             key={book.id}

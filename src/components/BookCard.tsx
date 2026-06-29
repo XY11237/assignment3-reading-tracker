@@ -9,21 +9,27 @@ type BookCardProps = {
 
 function BookCard({ book, onDelete, onStatusChange, onRate }: BookCardProps) {
     return (
-        <article>
+        <article className="rounded-2xl bg-white p-4 shadow-sm">
             {book.coverUrl ? (
-                <img src={book.coverUrl} alt={`Cover of ${book.title}`} />
+                <img
+                    src={book.coverUrl}
+                    alt={`Cover of ${book.title}`}
+                    className="h-64 w-full rounded-xl object-cover"
+                />
             ) : (
-                <div>No cover available</div>
+                <div className="flex h-64 items-center justify-center rounded-xl bg-slate-200 text-slate-500">
+                    No cover available
+                </div>
             )}
 
-            <h2>{book.title}</h2>
-            <p>Author: {book.author}</p>
+            <h2 className="mt-4 text-xl font-semibold text-slate-900">{book.title}</h2>
+            <p className="mt-1 text-slate-600">Author: {book.author}</p>
 
             {book.firstPublishYear && (
                 <p>First published: {book.firstPublishYear}</p>
             )}
 
-            <p>Status: {book.status}</p>
+            <p className="mt-1 text-sm font-medium text-indigo-700">Status: {book.status}</p>
             {book.rating && <p>Rating: {book.rating} / 5</p>}
 
             {book.status === "finished" && (
@@ -42,11 +48,12 @@ function BookCard({ book, onDelete, onStatusChange, onRate }: BookCardProps) {
                 </div>
             )}
 
-            <div>
+            <div className="mt-4 flex gap-2">
                 <button
                     type="button"
                     onClick={() => onStatusChange(book.id, "back")}
                     disabled={book.status === "to-read"}
+                    className="rounded-lg border border-slate-300 px-3 py-1 text-sm disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     Move Back
                 </button>
@@ -55,12 +62,17 @@ function BookCard({ book, onDelete, onStatusChange, onRate }: BookCardProps) {
                     type="button"
                     onClick={() => onStatusChange(book.id, "forward")}
                     disabled={book.status === "finished"}
+                    className="rounded-lg border border-slate-300 px-3 py-1 text-sm disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     Move Forward
                 </button>
             </div>
 
-            <button type="button" onClick={() => onDelete(book.id)}>
+            <button
+                type="button"
+                onClick={() => onDelete(book.id)}
+                className="mt-3 rounded-lg bg-red-500 px-3 py-1 text-sm font-medium text-white hover:bg-red-600"
+            >
                 Delete
             </button>
         </article>
