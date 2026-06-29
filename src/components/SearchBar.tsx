@@ -20,13 +20,13 @@ function SearchBar({ onSearch }: SearchBarProps) {
     return (
         <form
             onSubmit={handleSubmit}
-            className="mt-6 flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:flex-row sm:items-end"
+            className="mt-6 flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:flex-row sm:items-center"
         >
             <label htmlFor="book-search" className="font-medium text-slate-700 dark:text-slate-200">
-                Search books
+                Search Books
             </label>
 
-            <input className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400"
+            <input
                 id="book-search"
                 type="text"
                 value={query}

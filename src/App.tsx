@@ -234,14 +234,14 @@ function App() {
   return (
 
     <main
-      className={`min-h-screen px-4 py-6 bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 ${theme === "dark" ? "dark" : ""
+      className={`min-h-screen px-4 py-6 bg-violet-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 ${theme === "dark" ? "dark" : ""
         }`}
     >
-      
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold">Reading Tracker</h1>
-          <p className="mt-2 text-slate-600">
+          <p className="mt-2 text-slate-600 dark:text-slate-300">
             Search for books and track your reading progress.
           </p>
         </div>
@@ -260,7 +260,9 @@ function App() {
       {searchQuery && <p>Last search: {searchQuery}</p>}
 
       <section className="mt-6">
-        <h2 className="text-xl font-semibold text-slate-900">Search Results</h2>
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100" >
+          Search Results
+        </h2>
 
         {isSearching && <p>Searching...</p>}
 
@@ -284,43 +286,65 @@ function App() {
 
       <StatsBar books={library} />
 
-      <div>
-        <button type="button" onClick={() => setStatusFilter("all")}>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setStatusFilter("all")}
+          className="rounded-lg border border-slate-300 px-3 py-1 text-sm font-medium text-slate-700 hover:bg-violet-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+        >
           All
         </button>
 
-        <button type="button" onClick={() => setStatusFilter("to-read")}>
+        <button
+          type="button"
+          onClick={() => setStatusFilter("to-read")}
+          className="rounded-lg border border-slate-300 px-3 py-1 text-sm font-medium text-slate-700 hover:bg-violet-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+        >
           To Read
         </button>
 
-        <button type="button" onClick={() => setStatusFilter("reading")}>
+        <button
+          type="button"
+          onClick={() => setStatusFilter("reading")}
+          className="rounded-lg border border-slate-300 px-3 py-1 text-sm font-medium text-slate-700 hover:bg-violet-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+        >
           Reading
         </button>
 
-        <button type="button" onClick={() => setStatusFilter("finished")}>
+        <button
+          type="button"
+          onClick={() => setStatusFilter("finished")}
+          className="rounded-lg border border-slate-300 px-3 py-1 text-sm font-medium text-slate-700 hover:bg-violet-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+        >
           Finished
         </button>
       </div>
 
-      <div>
-        <label htmlFor="sort-by">Sort by: </label>
+      <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4 text-slate-700 shadow-sm dark:bg-slate-900 dark:text-slate-200">
+        <label htmlFor="sort-by" className="font-medium">
+          Sort by:
+        </label>
         <select
           id="sort-by"
           value={sortBy}
           onChange={(event) => setSortBy(event.target.value as SortBy)}
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         >
           <option value="dateAdded">Date Added</option>
           <option value="title">Title</option>
           <option value="author">Author</option>
         </select>
 
-        <label htmlFor="sort-direction"> Order: </label>
+        <label htmlFor="sort-direction" className="font-medium">
+          Order:
+        </label>
         <select
           id="sort-direction"
           value={sortDirection}
           onChange={(event) =>
             setSortDirection(event.target.value as SortDirection)
           }
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         >
           <option value="asc">Ascending</option>
           <option value="desc">Descending</option>
