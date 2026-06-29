@@ -272,15 +272,14 @@ function App() {
           <p>No books found.</p>
         )}
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {searchResults.map((book) => (
-            <SearchResultCard
-              key={book.id}
-              book={book}
-              onAdd={handleAddBook}
-              isAlreadyAdded={library.some((libraryBook) => libraryBook.id === book.id)}
-            />
-          ))}
+        <div className="mt-4 grid gap-10 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(220px,280px))] lg:justify-center">          {searchResults.map((book) => (
+          <SearchResultCard
+            key={book.id}
+            book={book}
+            onAdd={handleAddBook}
+            isAlreadyAdded={library.some((libraryBook) => libraryBook.id === book.id)}
+          />
+        ))}
         </div>
       </section>
 
@@ -355,7 +354,7 @@ function App() {
         <p>No books match this filter yet.</p>
       )}
 
-      <section className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mt-4 grid gap-10 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(220px,280px))] lg:justify-center">
         {sortedBooks.map((book) => (
           <BookCard
             key={book.id}
