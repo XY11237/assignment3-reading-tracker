@@ -1,5 +1,7 @@
 export type BookStatus = "to-read" | "reading" | "finished";
 
+export type StatusFilter = "all" | BookStatus;
+
 export type Book = {
     id: string;
     title: string;

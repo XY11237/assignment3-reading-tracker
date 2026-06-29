@@ -1,5 +1,5 @@
 import BookCard from "./components/BookCard";
-import type { Book } from "./types/book";
+import type { Book, StatusFilter } from "./types/book";
 import { useState } from "react";
 import StatsBar from "./components/StatsBar";
 
@@ -35,6 +35,14 @@ const sampleBooks: Book[] = [
 
 function App() {
   const [library, setLibrary] = useState<Book[]>(sampleBooks);
+
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+
+  const filteredBooks =
+    statusFilter === "all"
+      ? library
+      : library.filter((book) => book.status === statusFilter);
+
   function handleDeleteBook(bookId: string) {
     setLibrary(library.filter((book) => book.id !== bookId));
   }
@@ -72,8 +80,30 @@ function App() {
 
       <StatsBar books={library} />
 
+      <div>
+        <button type="button" onClick={() => setStatusFilter("all")}>
+          All
+        </button>
+
+        <button type="button" onClick={() => setStatusFilter("to-read")}>
+          To Read
+        </button>
+
+        <button type="button" onClick={() => setStatusFilter("reading")}>
+          Reading
+        </button>
+
+        <button type="button" onClick={() => setStatusFilter("finished")}>
+          Finished
+        </button>
+      </div>
+
+      {filteredBooks.length === 0 && (
+        <p>No books match this filter yet.</p>
+      )}
+
       <section>
-        {library.map((book) => (
+        {filteredBooks.map((book) => (
           <BookCard
             key={book.id}
             book={book}
