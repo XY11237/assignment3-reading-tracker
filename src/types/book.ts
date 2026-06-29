@@ -6,6 +6,8 @@ export type SortBy = "title" | "author" | "dateAdded";
 
 export type SortDirection = "asc" | "desc";
 
+export type Theme = "light" | "dark";
+
 export type Book = {
     id: string;
     title: string;

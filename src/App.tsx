@@ -4,7 +4,8 @@ import type {
   OpenLibrarySearchResponse,
   SortBy,
   SortDirection,
-  StatusFilter
+  StatusFilter,
+  Theme
 } from "./types/book";
 import { useEffect, useState } from "react";
 import StatsBar from "./components/StatsBar";
@@ -12,6 +13,7 @@ import SearchBar from "./components/SearchBar";
 import SearchResultCard from "./components/SearchResultCard";
 
 const LIBRARY_STORAGE_KEY = "reading-tracker-library";
+const THEME_STORAGE_KEY = "reading-tracker-theme";
 
 const sampleBooks: Book[] = [
   {
@@ -58,8 +60,23 @@ function getStoredLibrary() {
   }
 }
 
+function getStoredTheme(): Theme {
+  try {
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+
+    if (storedTheme === "dark" || storedTheme === "light") {
+      return storedTheme;
+    }
+
+    return "light";
+  } catch {
+    return "light";
+  }
+}
+
 function App() {
   const [library, setLibrary] = useState<Book[]>(getStoredLibrary);
+  const [theme, setTheme] = useState<Theme>(getStoredTheme);
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
@@ -105,6 +122,13 @@ function App() {
     }
   }, [library]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // If saving fails, keep the app running.
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (searchQuery === "") {
@@ -209,11 +233,29 @@ function App() {
   }
   return (
 
-    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-900">
-      <h1 className="text-3xl font-bold">Reading Tracker</h1>
-      <p className="mt-2 text-slate-600">
-        Search for books and track your reading progress.
-      </p>
+    <main
+      className={`min-h-screen px-4 py-6 ${theme === "dark"
+          ? "bg-slate-950 text-slate-100"
+          : "bg-slate-100 text-slate-900"
+        }`}
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Reading Tracker</h1>
+          <p className="mt-2 text-slate-600">
+            Search for books and track your reading progress.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium"
+        >
+          Switch to {theme === "light" ? "Dark" : "Light"} Mode
+        </button>
+      </div>
+
       <SearchBar onSearch={handleSearch} />
 
       {searchQuery && <p>Last search: {searchQuery}</p>}
