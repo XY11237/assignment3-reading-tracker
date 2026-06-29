@@ -1,6 +1,7 @@
 import BookCard from "./components/BookCard";
 import type { Book } from "./types/book";
 import { useState } from "react";
+import StatsBar from "./components/StatsBar";
 
 const sampleBooks: Book[] = [
   {
@@ -68,6 +69,9 @@ function App() {
     <main>
       <h1>Reading Tracker</h1>
       <p>Search for books and track your reading progress.</p>
+
+      <StatsBar books={library} />
+
       <section>
         {library.map((book) => (
           <BookCard
