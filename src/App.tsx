@@ -2,6 +2,7 @@ import BookCard from "./components/BookCard";
 import type { Book, SortBy, SortDirection, StatusFilter } from "./types/book";
 import { useState } from "react";
 import StatsBar from "./components/StatsBar";
+import SearchBar from "./components/SearchBar";
 
 const sampleBooks: Book[] = [
   {
@@ -41,6 +42,8 @@ function App() {
   const [sortBy, setSortBy] = useState<SortBy>("dateAdded");
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
 
+  const [searchQuery, setSearchQuery] = useState("");
+
   const filteredBooks =
     statusFilter === "all"
       ? library
@@ -69,6 +72,11 @@ function App() {
   function handleDeleteBook(bookId: string) {
     setLibrary(library.filter((book) => book.id !== bookId));
   }
+
+  function handleSearch(query: string) {
+    setSearchQuery(query);
+  }
+
   function handleStatusChange(bookId: string, direction: "back" | "forward") {
     const statuses: Book["status"][] = ["to-read", "reading", "finished"];
 
@@ -100,6 +108,10 @@ function App() {
     <main>
       <h1>Reading Tracker</h1>
       <p>Search for books and track your reading progress.</p>
+
+      <SearchBar onSearch={handleSearch} />
+      
+      {searchQuery && <p>Last search: {searchQuery}</p>}
 
       <StatsBar books={library} />
 
