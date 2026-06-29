@@ -234,11 +234,10 @@ function App() {
   return (
 
     <main
-      className={`min-h-screen px-4 py-6 ${theme === "dark"
-          ? "bg-slate-950 text-slate-100"
-          : "bg-slate-100 text-slate-900"
+      className={`min-h-screen px-4 py-6 bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 ${theme === "dark" ? "dark" : ""
         }`}
     >
+      
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold">Reading Tracker</h1>
