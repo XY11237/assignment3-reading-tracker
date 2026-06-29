@@ -9,7 +9,7 @@ type BookCardProps = {
 
 function BookCard({ book, onDelete, onStatusChange, onRate }: BookCardProps) {
     return (
-        <article className="rounded-2xl bg-white p-4 shadow-sm">
+        <article className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 dark:shadow-slate-950">
             {book.coverUrl ? (
                 <img
                     src={book.coverUrl}
@@ -17,24 +17,34 @@ function BookCard({ book, onDelete, onStatusChange, onRate }: BookCardProps) {
                     className="h-64 w-full rounded-xl object-cover"
                 />
             ) : (
-                <div className="flex h-64 items-center justify-center rounded-xl bg-slate-200 text-slate-500">
+                <div className="flex h-64 items-center justify-center rounded-xl bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-300">
                     No cover available
                 </div>
             )}
 
-            <h2 className="mt-4 text-xl font-semibold text-slate-900">{book.title}</h2>
-            <p className="mt-1 text-slate-600">Author: {book.author}</p>
+            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-slate-100">
+                {book.title}
+            </h2>
+            <p className="mt-1 text-slate-600 dark:text-slate-300">Author: {book.author}</p>
 
             {book.firstPublishYear && (
-                <p>First published: {book.firstPublishYear}</p>
+                <p className="mt-1 text-slate-600 dark:text-slate-300">
+                    First published: {book.firstPublishYear}
+                </p>
             )}
 
-            <p className="mt-1 text-sm font-medium text-indigo-700">Status: {book.status}</p>
-            {book.rating && <p>Rating: {book.rating} / 5</p>}
+            <p className="mt-1 text-sm font-medium text-indigo-700 dark:text-indigo-300">
+                Status: {book.status}
+            </p>
+            {book.rating && <p className="mt-1 text-slate-600 dark:text-slate-300">
+                Rating: {book.rating} / 5
+            </p>}
 
             {book.status === "finished" && (
                 <div>
-                    <p>Rate this book:</p>
+                    <p className="mt-2 text-slate-600 dark:text-slate-300">
+                        Rate this book:
+                    </p>
 
                     {[1, 2, 3, 4, 5].map((star) => (
                         <button
