@@ -1,5 +1,5 @@
 import BookCard from "./components/BookCard";
-import type { Book, StatusFilter } from "./types/book";
+import type { Book, SortBy, SortDirection, StatusFilter } from "./types/book";
 import { useState } from "react";
 import StatsBar from "./components/StatsBar";
 
@@ -38,10 +38,33 @@ function App() {
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
+  const [sortBy, setSortBy] = useState<SortBy>("dateAdded");
+  const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
+
   const filteredBooks =
     statusFilter === "all"
       ? library
       : library.filter((book) => book.status === statusFilter);
+
+  const sortedBooks = [...filteredBooks].sort((firstBook, secondBook) => {
+    let comparison = 0;
+
+    if (sortBy === "title") {
+      comparison = firstBook.title.localeCompare(secondBook.title);
+    }
+
+    if (sortBy === "author") {
+      comparison = firstBook.author.localeCompare(secondBook.author);
+    }
+
+    if (sortBy === "dateAdded") {
+      comparison =
+        new Date(firstBook.dateAdded).getTime() -
+        new Date(secondBook.dateAdded).getTime();
+    }
+
+    return sortDirection === "asc" ? comparison : -comparison;
+  });
 
   function handleDeleteBook(bookId: string) {
     setLibrary(library.filter((book) => book.id !== bookId));
@@ -98,12 +121,37 @@ function App() {
         </button>
       </div>
 
-      {filteredBooks.length === 0 && (
+      <div>
+        <label htmlFor="sort-by">Sort by: </label>
+        <select
+          id="sort-by"
+          value={sortBy}
+          onChange={(event) => setSortBy(event.target.value as SortBy)}
+        >
+          <option value="dateAdded">Date Added</option>
+          <option value="title">Title</option>
+          <option value="author">Author</option>
+        </select>
+
+        <label htmlFor="sort-direction"> Order: </label>
+        <select
+          id="sort-direction"
+          value={sortDirection}
+          onChange={(event) =>
+            setSortDirection(event.target.value as SortDirection)
+          }
+        >
+          <option value="asc">Ascending</option>
+          <option value="desc">Descending</option>
+        </select>
+      </div>
+
+      {sortedBooks.length === 0 && (
         <p>No books match this filter yet.</p>
       )}
 
       <section>
-        {filteredBooks.map((book) => (
+        {sortedBooks.map((book) => (
           <BookCard
             key={book.id}
             book={book}
