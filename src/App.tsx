@@ -15,48 +15,18 @@ import SearchResultCard from "./components/SearchResultCard";
 const LIBRARY_STORAGE_KEY = "reading-tracker-library";
 const THEME_STORAGE_KEY = "reading-tracker-theme";
 
-const sampleBooks: Book[] = [
-  {
-    id: "harry-potter-1",
-    title: "Harry Potter and the Sorcerer's Stone",
-    author: "J. K. Rowling",
-    firstPublishYear: 1997,
-    coverUrl: "https://covers.openlibrary.org/b/id/7984916-M.jpg",
-    status: "to-read",
-    dateAdded: new Date().toISOString(),
-  },
-  {
-    id: "the-hobbit",
-    title: "The Hobbit",
-    author: "J. R. R. Tolkien",
-    firstPublishYear: 1937,
-    coverUrl: "https://covers.openlibrary.org/b/id/6979861-M.jpg",
-    status: "reading",
-    dateAdded: new Date().toISOString(),
-  },
-  {
-    id: "pride-and-prejudice",
-    title: "Pride and Prejudice",
-    author: "Jane Austen",
-    firstPublishYear: 1813,
-    status: "finished",
-    rating: 5,
-    dateAdded: new Date().toISOString(),
-  },
-];
-
 function getStoredLibrary() {
   try {
     const storedLibrary = localStorage.getItem(LIBRARY_STORAGE_KEY);
 
     if (!storedLibrary) {
-      return sampleBooks;
+      return[];
     }
 
     const parsedLibrary: Book[] = JSON.parse(storedLibrary);
     return parsedLibrary;
   } catch {
-    return sampleBooks;
+    return [];
   }
 }
 
