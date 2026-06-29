@@ -11,6 +11,8 @@ import StatsBar from "./components/StatsBar";
 import SearchBar from "./components/SearchBar";
 import SearchResultCard from "./components/SearchResultCard";
 
+const LIBRARY_STORAGE_KEY = "reading-tracker-library";
+
 const sampleBooks: Book[] = [
   {
     id: "harry-potter-1",
@@ -41,8 +43,23 @@ const sampleBooks: Book[] = [
   },
 ];
 
+function getStoredLibrary() {
+  try {
+    const storedLibrary = localStorage.getItem(LIBRARY_STORAGE_KEY);
+
+    if (!storedLibrary) {
+      return sampleBooks;
+    }
+
+    const parsedLibrary: Book[] = JSON.parse(storedLibrary);
+    return parsedLibrary;
+  } catch {
+    return sampleBooks;
+  }
+}
+
 function App() {
-  const [library, setLibrary] = useState<Book[]>(sampleBooks);
+  const [library, setLibrary] = useState<Book[]>(getStoredLibrary);
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
@@ -79,6 +96,15 @@ function App() {
 
     return sortDirection === "asc" ? comparison : -comparison;
   });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(library));
+    } catch {
+      // If saving fails, keep the app running.
+    }
+  }, [library]);
+
 
   useEffect(() => {
     if (searchQuery === "") {
