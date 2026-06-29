@@ -37,13 +37,45 @@ function App() {
   function handleDeleteBook(bookId: string) {
     setLibrary(library.filter((book) => book.id !== bookId));
   }
+  function handleStatusChange(bookId: string, direction: "back" | "forward") {
+    const statuses: Book["status"][] = ["to-read", "reading", "finished"];
+
+    setLibrary(
+      library.map((book) => {
+        if (book.id !== bookId) {
+          return book;
+        }
+
+        const currentIndex = statuses.indexOf(book.status);
+
+        const nextIndex =
+          direction === "forward" ? currentIndex + 1 : currentIndex - 1;
+
+        const nextStatus = statuses[nextIndex];
+
+        if (!nextStatus) {
+          return book;
+        }
+
+        return {
+          ...book,
+          status: nextStatus,
+        };
+      }),
+    );
+  }
   return (
     <main>
       <h1>Reading Tracker</h1>
       <p>Search for books and track your reading progress.</p>
       <section>
         {library.map((book) => (
-          <BookCard key={book.id} book={book} onDelete={handleDeleteBook} />
+          <BookCard
+            key={book.id}
+            book={book}
+            onDelete={handleDeleteBook}
+            onStatusChange={handleStatusChange}
+          />
         ))}
       </section>
     </main>
