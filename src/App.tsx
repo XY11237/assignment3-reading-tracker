@@ -75,11 +75,26 @@ function App() {
             book={book}
             onDelete={handleDeleteBook}
             onStatusChange={handleStatusChange}
+            onRate={handleRateBook}
           />
         ))}
       </section>
     </main>
   );
+  function handleRateBook(bookId: string, rating: number) {
+    setLibrary(
+      library.map((book) => {
+        if (book.id !== bookId) {
+          return book;
+        }
+
+        return {
+          ...book,
+          rating,
+        };
+      }),
+    );
+  }
 }
 
 export default App;

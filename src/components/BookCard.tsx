@@ -4,9 +4,10 @@ type BookCardProps = {
     onDelete: (bookId: string) => void;
     book: Book;
     onStatusChange: (bookId: string, direction: "back" | "forward") => void;
+    onRate: (bookId: string, rating: number) => void;
 };
 
-function BookCard({ book, onDelete, onStatusChange }: BookCardProps) {
+function BookCard({ book, onDelete, onStatusChange, onRate }: BookCardProps) {
     return (
         <article>
             {book.coverUrl ? (
@@ -24,6 +25,22 @@ function BookCard({ book, onDelete, onStatusChange }: BookCardProps) {
 
             <p>Status: {book.status}</p>
             {book.rating && <p>Rating: {book.rating} / 5</p>}
+
+            {book.status === "finished" && (
+                <div>
+                    <p>Rate this book:</p>
+
+                    {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                            key={star}
+                            type="button"
+                            onClick={() => onRate(book.id, star)}
+                        >
+                            {star} Star
+                        </button>
+                    ))}
+                </div>
+            )}
 
             <div>
                 <button
