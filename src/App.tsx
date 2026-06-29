@@ -9,6 +9,7 @@ import type {
 import { useEffect, useState } from "react";
 import StatsBar from "./components/StatsBar";
 import SearchBar from "./components/SearchBar";
+import SearchResultCard from "./components/SearchResultCard";
 
 const sampleBooks: Book[] = [
   {
@@ -135,6 +136,24 @@ function App() {
     setSearchQuery(query);
   }
 
+  function handleAddBook(bookToAdd: Book) {
+    const isDuplicate = library.some((book) => book.id === bookToAdd.id);
+
+    if (isDuplicate) {
+      return;
+    }
+
+    setLibrary([
+      ...library,
+      {
+        ...bookToAdd,
+        status: "to-read",
+        rating: undefined,
+        dateAdded: new Date().toISOString(),
+      },
+    ]);
+  }
+
   function handleStatusChange(bookId: string, direction: "back" | "forward") {
     const statuses: Book["status"][] = ["to-read", "reading", "finished"];
 
@@ -163,6 +182,7 @@ function App() {
     );
   }
   return (
+
     <main>
       <h1>Reading Tracker</h1>
       <p>Search for books and track your reading progress.</p>
@@ -183,12 +203,11 @@ function App() {
         )}
 
         {searchResults.map((book) => (
-          <BookCard
+          <SearchResultCard
             key={book.id}
             book={book}
-            onDelete={handleDeleteBook}
-            onStatusChange={handleStatusChange}
-            onRate={handleRateBook}
+            onAdd={handleAddBook}
+            isAlreadyAdded={library.some((libraryBook) => libraryBook.id === book.id)}
           />
         ))}
       </section>
