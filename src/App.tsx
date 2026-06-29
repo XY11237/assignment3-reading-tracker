@@ -1,6 +1,12 @@
 import BookCard from "./components/BookCard";
-import type { Book, SortBy, SortDirection, StatusFilter } from "./types/book";
-import { useState } from "react";
+import type {
+  Book,
+  OpenLibrarySearchResponse,
+  SortBy,
+  SortDirection,
+  StatusFilter
+} from "./types/book";
+import { useEffect, useState } from "react";
 import StatsBar from "./components/StatsBar";
 import SearchBar from "./components/SearchBar";
 
@@ -44,6 +50,10 @@ function App() {
 
   const [searchQuery, setSearchQuery] = useState("");
 
+  const [searchResults, setSearchResults] = useState<Book[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [searchError, setSearchError] = useState("");
+
   const filteredBooks =
     statusFilter === "all"
       ? library
@@ -68,6 +78,54 @@ function App() {
 
     return sortDirection === "asc" ? comparison : -comparison;
   });
+
+  useEffect(() => {
+    if (searchQuery === "") {
+      setSearchResults([]);
+      setSearchError("");
+      return;
+    }
+
+    async function searchBooks() {
+      setIsSearching(true);
+      setSearchError("");
+
+      try {
+        const response = await fetch(
+          `https://openlibrary.org/search.json?q=${encodeURIComponent(
+            searchQuery,
+          )}&limit=10`,
+        );
+
+        if (!response.ok) {
+          throw new Error("Book search failed.");
+        }
+
+        const data: OpenLibrarySearchResponse = await response.json();
+
+        const books: Book[] = data.docs.map((apiBook) => ({
+          id: apiBook.key,
+          title: apiBook.title,
+          author: apiBook.author_name?.[0] ?? "Unknown author",
+          firstPublishYear: apiBook.first_publish_year,
+          coverUrl: apiBook.cover_i
+            ? `https://covers.openlibrary.org/b/id/${apiBook.cover_i}-M.jpg`
+            : undefined,
+          status: "to-read",
+          dateAdded: new Date().toISOString(),
+        }));
+
+        setSearchResults(books);
+      } catch {
+        setSearchError("Could not search books. Please try again.");
+        setSearchResults([]);
+      } finally {
+        setIsSearching(false);
+      }
+    }
+
+    searchBooks();
+  }, [searchQuery]);
 
   function handleDeleteBook(bookId: string) {
     setLibrary(library.filter((book) => book.id !== bookId));
@@ -110,8 +168,30 @@ function App() {
       <p>Search for books and track your reading progress.</p>
 
       <SearchBar onSearch={handleSearch} />
-      
+
       {searchQuery && <p>Last search: {searchQuery}</p>}
+
+      <section>
+        <h2>Search Results</h2>
+
+        {isSearching && <p>Searching...</p>}
+
+        {searchError && <p>{searchError}</p>}
+
+        {!isSearching && !searchError && searchQuery && searchResults.length === 0 && (
+          <p>No books found.</p>
+        )}
+
+        {searchResults.map((book) => (
+          <BookCard
+            key={book.id}
+            book={book}
+            onDelete={handleDeleteBook}
+            onStatusChange={handleStatusChange}
+            onRate={handleRateBook}
+          />
+        ))}
+      </section>
 
       <StatsBar books={library} />
 
@@ -175,6 +255,7 @@ function App() {
       </section>
     </main>
   );
+
   function handleRateBook(bookId: string, rating: number) {
     setLibrary(
       library.map((book) => {
